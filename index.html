@@ -394,7 +394,7 @@ dialog::backdrop { background: #04060cdd; backdrop-filter: blur(6px); }
             <label>Ваше имя<input id="name" name="name" autocomplete="name" maxlength="100" required></label>
             <label>Как с вами связаться<small>Телефон, почта или имя пользователя в Telegram</small><input id="contact" name="contact" maxlength="150" required></label>
             <label>Расскажите о задаче <small>Необязательно</small><textarea id="message" name="message" rows="3" maxlength="1500"></textarea></label>
-            <div class="actions"><button class="button" id="send-max" type="submit" hidden>Отправить бриф в MAX</button><button class="button" id="copy" type="button">Скопировать бриф</button><a class="button secondary" id="open-chat" hidden href="https://web.max.ru/" target="_blank" rel="noopener">Открыть MAX</a></div>
+            <div class="actions"><button class="button" id="send-max" type="submit" hidden>Отправить заявку</button><button class="button" id="copy" type="button">Скопировать бриф</button><a class="button secondary" id="open-chat" hidden href="https://web.max.ru/" target="_blank" rel="noopener">Открыть MAX</a></div>
             <p class="note contact-note" id="contact-note">Скопируйте бриф, чтобы сохранить выбранный тариф и описание проекта.</p>
             <p class="form-status" id="brief-status" role="status"></p>
             <div class="manual-copy" id="manual-copy" hidden><label>Текст брифа<textarea id="brief-text" rows="6" readonly></textarea></label></div>
@@ -513,7 +513,10 @@ const brief = document.querySelector("#brief");
 const status = document.querySelector("#brief-status");
 const manualCopy = document.querySelector("#manual-copy");
 const briefText = document.querySelector("#brief-text");
-const maxDelivery = document.body.dataset.delivery === "max";
+const briefApi = location.origin === "https://esqnight.github.io"
+  ? "https://sdelaemteam.onrender.com/api/brief"
+  : "/api/brief";
+const maxDelivery = document.body.dataset.delivery === "max" || briefApi.startsWith("https://");
 const maxProfile = document.body.dataset.maxProfile;
 const sendMax = document.querySelector("#send-max");
 const copyBrief = document.querySelector("#copy");
@@ -530,8 +533,9 @@ if (maxProfile) {
 if (maxDelivery) {
   sendMax.hidden = false;
   openChat.hidden = true;
+  copyBrief.hidden = true;
   copyBrief.classList.add("secondary");
-  contactNote.textContent = "Бриф придёт команде в MAX. Мы ответим по указанному контакту.";
+  contactNote.textContent = "Заявка придёт команде в MAX. Мы ответим по указанному контакту.";
 }
 
 function getQuote() {
@@ -619,18 +623,21 @@ brief.addEventListener("submit", async (event) => {
   if (!maxDelivery || sendMax.disabled || !validateBrief()) return;
   const { quote, name, contact, message } = getBrief();
   sendMax.disabled = true;
-  status.textContent = "Отправляем бриф…";
+  status.textContent = "Отправляем заявку…";
   try {
-    const response = await fetch("/api/brief", {
+    const response = await fetch(briefApi, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(90000),
       body: JSON.stringify({ plan: quote.plan, extras: quote.extras, name, contact, message })
     });
     if (!response.ok || !(await response.json()).delivered) throw new Error();
-    status.textContent = "Бриф отправлен в MAX. Ответим по указанному контакту.";
+    copyBrief.hidden = true;
+    status.textContent = "Заявка отправлена в MAX. Ответим по указанному контакту.";
   } catch {
-    openChat.hidden = false;
-    status.textContent = "Доставку в MAX подтвердить не удалось. Можно скопировать бриф и отправить текст в чате.";
+    copyBrief.hidden = false;
+    openChat.hidden = !maxProfile;
+    status.textContent = "Доставку в MAX пока не удалось подтвердить. Попробуйте отправить заявку ещё раз или скопируйте её текст.";
   } finally {
     sendMax.disabled = false;
   }

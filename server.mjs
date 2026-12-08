@@ -119,11 +119,24 @@ export function makeServer({ html, env, requestMax = fetch }) {
       response.end(request.method === "HEAD" ? undefined : page);
       return;
     }
-    if (request.method !== "POST" || path !== "/api/brief") return respond(response, 404, { error: "not_found" });
-    if (!token) return respond(response, 503, { error: "max_not_configured" });
-    if (request.headers["sec-fetch-site"] && request.headers["sec-fetch-site"] !== "same-origin") {
+    if (path !== "/api/brief") return respond(response, 404, { error: "not_found" });
+    const fromPortfolio = request.headers.origin === "https://esqnight.github.io";
+    if (fromPortfolio) {
+      response.setHeader("Access-Control-Allow-Origin", request.headers.origin);
+      response.setHeader("Vary", "Origin");
+      if (request.method === "OPTIONS") {
+        response.writeHead(204, {
+          "Access-Control-Allow-Methods": "POST",
+          "Access-Control-Allow-Headers": "Content-Type",
+          "Access-Control-Max-Age": "600"
+        });
+        return response.end();
+      }
+    } else if (request.headers["sec-fetch-site"] && request.headers["sec-fetch-site"] !== "same-origin") {
       return respond(response, 403, { error: "cross_origin" });
     }
+    if (request.method !== "POST") return respond(response, 404, { error: "not_found" });
+    if (!token) return respond(response, 503, { error: "max_not_configured" });
     if (request.headers["content-type"]?.split(";")[0].trim().toLowerCase() !== "application/json") {
       return respond(response, 415, { error: "content_type" });
     }

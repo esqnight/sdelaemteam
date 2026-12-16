@@ -6,16 +6,29 @@ import { pathToFileURL } from "node:url";
 
 const MAX_API = "https://platform-api2.max.ru";
 const plans = new Map([
-  ["site", "Сайт-визитка · 8 000 ₽"],
-  ["leads", "Сайт с заявками · от 10 000 ₽"],
-  ["crm", "CRM-система · от 15 000 ₽"]
+  ["site", ["Сайт-визитка", 8000]],
+  ["leads", ["Сайт с заявками", 150000]],
+  ["crm", ["CRM-система", 250000]]
 ]);
-const allowedExtras = new Set([
-  "Дополнительные страницы",
-  "Управление контентом или товарами",
-  "Анимация или 3D",
-  "Интеграции с внешними сервисами"
+const allowedExtras = new Map([
+  [
+    "Дополнительные страницы",
+    5000
+  ],
+  [
+    "Управление контентом или товарами",
+    35000
+  ],
+  [
+    "Анимация или 3D",
+    25000
+  ],
+  [
+    "Интеграции с внешними сервисами",
+    30000
+  ]
 ]);
+const rubles = amount => amount.toLocaleString("ru-RU") + " ₽";
 
 function getRecipient(env) {
   const chatId = env.MAX_CHAT_ID?.trim();
@@ -49,14 +62,17 @@ function formatBrief(payload) {
   if (!Array.isArray(payload.extras) || payload.extras.length > allowedExtras.size ||
       payload.extras.some((extra) => !allowedExtras.has(extra))) throw new Error();
   const extras = [...new Set(payload.extras)];
+  const [service, base] = plans.get(payload.plan);
+  const total = extras.reduce((sum, extra) => sum + allowedExtras.get(extra), base);
   const name = field(payload.name, 100).replace(/[\r\n]+/g, " ");
   const contact = field(payload.contact, 150).replace(/[\r\n]+/g, " ");
   const message = field(payload.message, 1500, true);
   return [
     "Новый бриф с сайта SDELAEM TEAM",
     "",
-    plans.get(payload.plan),
-    "Дополнительные работы: " + (extras.join(", ") || "—"),
+    service + " · от " + rubles(base),
+    ...extras.map(extra => extra + " · + " + rubles(allowedExtras.get(extra))),
+    "Итого от " + rubles(total),
     "",
     "Имя: " + name,
     "Контакт: " + contact,

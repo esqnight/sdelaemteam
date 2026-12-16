@@ -7,8 +7,8 @@ import { pathToFileURL } from "node:url";
 const MAX_API = "https://platform-api2.max.ru";
 const plans = new Map([
   ["site", ["Сайт-визитка", 8000]],
-  ["leads", ["Сайт с заявками", 150000]],
-  ["crm", ["CRM-система", 250000]]
+  ["leads", ["Сайт с заявками", 15000]],
+  ["crm", ["CRM-система", 25000]]
 ]);
 const allowedExtras = new Map([
   [

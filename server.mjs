@@ -6,8 +6,8 @@ import { pathToFileURL } from "node:url";
 
 const MAX_API = "https://platform-api2.max.ru";
 const plans = new Map([
-  ["site", ["Сайт-визитка", 8000]],
-  ["leads", ["Сайт с заявками", 15000]],
+  ["site", ["Сайт-визитка", 10000]],
+  ["leads", ["Сайт с заявками", 20000]],
   ["crm", ["CRM-система", 25000]]
 ]);
 const allowedExtras = new Map([
@@ -21,7 +21,7 @@ const allowedExtras = new Map([
   ],
   [
     "Анимация или 3D",
-    25000
+    1000
   ],
   [
     "Интеграции с внешними сервисами",
@@ -71,7 +71,12 @@ function formatBrief(payload) {
     "Новый бриф с сайта SDELAEM TEAM",
     "",
     service + " · от " + rubles(base),
-    ...extras.map(extra => extra + " · + " + rubles(allowedExtras.get(extra))),
+    ...extras.map(extra => {
+      const price = rubles(allowedExtras.get(extra));
+      return extra === "Анимация или 3D"
+        ? extra + " · + от " + price + " (зависит от сложности)"
+        : extra + " · + " + price;
+    }),
     "Итого от " + rubles(total),
     "",
     "Имя: " + name,

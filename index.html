@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070812">
-<meta name="description" content="SDELAEM TEAM — разработка сайтов и веб-сервисов под ключ. Сайт-визитка от 8 000 ₽, сайт с заявками от 15 000 ₽ и CRM от 25 000 ₽.">
+<meta name="description" content="SDELAEM TEAM — разработка сайтов и веб-сервисов под ключ. Сайт-визитка от 10 000 ₽, сайт с заявками от 20 000 ₽ и CRM от 25 000 ₽.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SDELAEM TEAM — сайты и веб-сервисы под ключ">
 <meta property="og:description" content="Портфолио студии, форматы разработки и калькулятор стоимости проекта.">
@@ -224,6 +224,7 @@ dialog {max-width:min(860px,calc(100% - 24px))}
 .project-grid .project .visual {aspect-ratio:5/3!important}
 @media(max-width:1000px){.price-grid,.calc-layout{grid-template-columns:1fr}.price-card .button{margin-top:0}}
 @media(max-width:600px){.option{display:grid;grid-template-columns:18px 1fr;gap:4px 10px}.option small{grid-column:2;margin:0;text-align:left}.sum-line{font-size:.8rem}.price-value{font-size:1.55rem}.result-price{font-size:clamp(1.4rem,7.5vw,2.369rem)}.project-grid{grid-template-columns:1fr}}
+.option small .complexity {color:var(--muted);font:400 .78rem/1.4 Inter,system-ui,sans-serif;letter-spacing:normal}
 </style>
 </head>
 <body id="top" data-delivery="manual" data-max-profile="">
@@ -307,14 +308,14 @@ dialog {max-width:min(860px,calc(100% - 24px))}
       <div class="price-grid">
         <article class="price-card">
           <h3>Сайт-визитка</h3>
-          <div class="price-value">от 8 000 ₽</div>
+          <div class="price-value">от 10 000 ₽</div>
           <p>Для специалиста, команды или компании, которой нужна понятная страница с услугами и контактами.</p>
           <ul class="checks"><li>Дизайн и вёрстка одной страницы</li><li>Услуги, примеры работ и контакты</li><li>Адаптация под телефон</li><li>Без отправки заявок в мессенджеры</li></ul>
           <a class="button secondary" href="#calc" data-plan="site">Рассчитать сайт-визитку</a>
         </article>
         <article class="price-card">
           <h3>Сайт с заявками</h3>
-          <div class="price-value">от 15 000 ₽</div>
+          <div class="price-value">от 20 000 ₽</div>
           <p>Для бизнеса, которому нужно получать запросы на расчёт, консультацию или запись прямо с сайта.</p>
           <ul class="checks"><li>Страница с услугами и призывом к действию</li><li>Форма заявки с нужными полями</li><li>Доставка заявок в согласованный мессенджер</li><li>Проверка формы и доставки перед запуском</li></ul>
           <a class="button" href="#calc" data-plan="leads">Рассчитать сайт с заявками</a>
@@ -342,8 +343,8 @@ dialog {max-width:min(860px,calc(100% - 24px))}
           <fieldset id="plans">
             <legend>Формат проекта</legend>
             <div class="option-list">
-              <label class="option"><input type="radio" name="plan" value="site" data-price="8000" data-kind="starting" checked><span>Сайт-визитка</span><small>от 8 000 ₽</small></label>
-              <label class="option"><input type="radio" name="plan" value="leads" data-price="15000" data-kind="starting"><span>Сайт с заявками</span><small>от 15 000 ₽</small></label>
+              <label class="option"><input type="radio" name="plan" value="site" data-price="10000" data-kind="starting" checked><span>Сайт-визитка</span><small>от 10 000 ₽</small></label>
+              <label class="option"><input type="radio" name="plan" value="leads" data-price="20000" data-kind="starting"><span>Сайт с заявками</span><small>от 20 000 ₽</small></label>
               <label class="option"><input type="radio" name="plan" value="crm" data-price="25000" data-kind="starting"><span>CRM-система</span><small>от 25 000 ₽</small></label>
             </div>
           </fieldset>
@@ -353,7 +354,7 @@ dialog {max-width:min(860px,calc(100% - 24px))}
             <div class="option-list">
               <label class="option"><input type="checkbox" value="Дополнительные страницы" data-price="5000"><span>Дополнительная страница</span><small>от 5 000 ₽</small></label>
               <label class="option"><input type="checkbox" value="Управление контентом или товарами" data-price="35000"><span>Панель управления контентом</span><small>от 35 000 ₽</small></label>
-              <label class="option"><input type="checkbox" value="Анимация или 3D" data-price="25000"><span>Анимация или 3D</span><small>от 25 000 ₽</small></label>
+              <label class="option"><input type="checkbox" value="Анимация или 3D" data-price="1000" data-variable><span>Анимация или 3D</span><small>+ от 1 000 ₽<br><span class="complexity">Зависит от сложности</span></small></label>
               <label class="option"><input type="checkbox" value="Интеграции с внешними сервисами" data-price="30000"><span>Интеграция с внешним сервисом</span><small>от 30 000 ₽</small></label>
             </div>
           </fieldset>
@@ -361,7 +362,7 @@ dialog {max-width:min(860px,calc(100% - 24px))}
         <div class="panel">
           <div aria-live="polite" aria-atomic="true">
             <h3>Ваш расчёт</h3>
-            <output class="result-price" id="estimate">от 8 000 ₽</output>
+            <output class="result-price" id="estimate">от 10 000 ₽</output>
             <p class="result-detail" id="estimate-detail">Сайт-визитка</p>
             <p class="result-extra" id="estimate-extra" hidden></p>
           </div>
@@ -572,7 +573,7 @@ function renderQuote() {
   estimateDetail.replaceChildren(line(quote.name, quote.base, "от "));
   estimateExtra.hidden = !quote.selected.length;
   estimateExtra.replaceChildren(...quote.selected.map(input =>
-    line(input.nextElementSibling.textContent, Number(input.dataset.price), "+ ")
+    line(input.nextElementSibling.textContent, Number(input.dataset.price), input.hasAttribute("data-variable") ? "+ от " : "+ ")
   ));
   document.querySelectorAll("[data-plan]").forEach(link => {
     const active = link.dataset.plan === quote.plan;
